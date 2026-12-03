@@ -1,22 +1,27 @@
 #import "@preview/codly:2.0.0" as codly
 #import "@preview/codly-languages:0.1.8": codly-languages
+#import "@preview/tiaoma:0.4.0"
 
-#show raw.where(block: true): it => if it.lang == "plain" { it } else if it.lang == "python" { codly.new(it, alias: "🐍Python") }
+#show raw.where(block: true): it => if it.lang == "plain" { it } else if it.lang == "python" { codly.new(it, alias: "🐍py") }
 #show: codly.lang-set_(languages: codly-languages)
 #show: codly.theme("thesis", accent: rgb("8250df"))
 #show: codly.set_(number-enabled: false)
 
+#show raw: set text(font: "Maple Mono NF")
+
 #set page(paper: "a4")
-#set text(font: "Noto Sans")
-#set text(size: 10pt)
+#set text(font: "Helsinki")
+// #set text(font: "Tahoma")
+#set text(size: 11pt)
 
 
 #set align(center)
-= Getting Started with Python
+= 🐍 Getting Started with Python 🐍
+== RECAP
 
 #set align(left)
 #columns(2, gutter: 8pt)[
-== Calculator
+== Calculator 🧮
 
 Python can be used as a calculator.
 
@@ -34,7 +39,7 @@ Output:
 0.5
 ```
 
-== Comments
+== Comments ✍️
 
 Our computer doesn't pay attention to the *comments* in our code. They are a useful way of adding reminders about what a bit of code is for -- this can be for another coder or for your future self.
 
@@ -48,7 +53,7 @@ Output:
 2
 ```
 
-== Variables
+== Variables 📦
 
 Variables are like labelled boxes that store information. They are useful when we have data that we know we would like to use more than once in our code.
 
@@ -61,9 +66,11 @@ Output:
 London College of Communication was founded in 1984
 ```
 
-== Strings
+When we create a new box, attach a label to it, and store some information inside, we call this *variable assignment*.
 
-Strings hold text information. They must be surrounded by quotation marks.
+== Strings 🧵
+
+Strings hold text information. They must be surrounded by quotation marks so that Python knows where the string begins and where it ends.
 
 ```python
 college = "London College of Communication"
@@ -74,15 +81,29 @@ Output:
 London College of Communication
 ```
 
-== Naming Variables
+== Naming Variables 🏷️
 
 There are rules about how variables can be named:
 
-== Reassignment
+== Reassignment ♻️
 
-== Lists
+You are also allowed to take an existing box and swap the information inside it with something else. This is known as *variable reassignment*.
 
-If variables are labelled boxes, then lists are like warehouses. They let you store many boxes all under one roof, with one single name for the whole collection.
+```python
+my_var = "hello"
+print(my_var)
+my_var = "goodbye"
+print(my_var)
+```
+Output:
+```plain
+hello
+goodbye
+```
+
+== Lists 🗃️
+
+If variables are labelled boxes, then lists are like warehouses. They let you store many boxes under one roof and refer to the entire collection using a single name.
 
 ```python
 floors = ["Ground Floor", "1st Floor", "2nd Floor", "3rd Floor"]
@@ -103,7 +124,7 @@ Output:
 Ground Floor
 ```
 
-Python uses *zero-based* indexing meaning that the first item in our list has an index of 0, the second item in our list has an index of 1, and so-on. This is a bit like the floors in a building. You go up one flight of stairs in order to get to the first floor.
+Python uses *zero-based* indexing meaning that the first item in our list has an index of 0, the second item in our list has an index of 1, and so-on. This is a bit like the floors in a building. You go up one flight of stairs in order to get to the _first_ floor.
 
 ```python
 print(floors[1])
@@ -113,13 +134,13 @@ Output:
 1st Floor
 ```
 
-== For Loops
+== For Loops 🔁
 
-For loops make it easier to repeat an action with every item in a list.
+For-loops make it easy to repeat an action for every item in a list. You can think of them as walking through a warehouse and checking each box one at a time.
 
 ```python
 floors = ["Ground Floor", "1st Floor", "2nd Floor", "3rd Floor"]
-for floor in my_list:
+for floor in floors:
     print(floor)
 ```
 Output:
@@ -130,9 +151,24 @@ Ground Floor
 3rd Floor
 ```
 
-== Indentation
+== Indentation ➡️
 
-== Comprehensions and "Pythonic" Code
+Python uses **indentation** to show which code is inside a loop and which code is outside it. This is equivalent to the curly braces (`{}`) used in p5.js and Arduino. 
+
+```python
+for i in range(3):
+    print("This is in the loop.")
+print("This is not in the loop.")
+```
+Output:
+```plain
+This is in the loop.
+This is in the loop.
+This is in the loop.
+This is not in the loop.
+```
+
+== Comprehensions and "Pythonic" Code 🪄
 
 Comprehensions allow us to create a list and place items in that list all in one go. Using them is seen as the more Pythonic way to code.
 
@@ -158,14 +194,51 @@ Output:
 [0, 1, 2, 3, 4]
 ```
 
-== Libraries
+== Libraries 📚
+
+#let example(code, output) = box(
+  inset: 0pt,
+  stroke: 1pt + black,
+  radius: 5pt,
+  [
+    #pad(  left: 2pt,
+  right: 2pt,
+  top: 2pt,
+  bottom: -11pt,)[
+      #code
+    ]
+    #line(length: 100%)
+    #pad(6pt)[
+      *Output*
+
+      #v(2pt)
+
+      #output
+    ]
+  ]
+)
+
+#example(
+```python
+my_list = []
+for i in range(5):
+    my_list.append(i)
+print(my_list)
+```
+,
+  [hello]
+)
 
 
 
-== Functions
+== Functions 👨‍🍳
 
-== Errors
+== Going Further 🌟
 
-== Learn More
+#tiaoma.qrcode(
+  "https://dolicaakelloegwel.github.io/",
+  fill: cmyk(0%, 0%, 0%, 100%),
+  width: 3cm,
+)
 
 ]
