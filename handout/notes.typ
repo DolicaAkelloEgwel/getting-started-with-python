@@ -32,9 +32,14 @@
       right: 4pt,
       top: -11pt,
       bottom: 6pt)[
-      #h(1fr) #text(gray)[Output]
-      #v(-18pt)
-      #output
+      #v(5pt)
+      #grid(
+        columns: (1fr, auto),
+          align(top)[#output],
+          [
+          #text(gray)[`Output`]
+          ]
+      )
     ]
   ]
 )
@@ -50,19 +55,23 @@
 
 Python can be used as a calculator.
 
+#example(
 ```python
 print(2 + 2)
 print(4 - 2)
 print(4 * 2)
 print(1 / 2)
 ```
-Output:
+,
+  [
 ```plain
 4
 2
 8
 0.5
 ```
+  ]
+)
 
 == Comments ✍️
 
