@@ -7,11 +7,15 @@
 #show: codly.theme("thesis", accent: rgb("8250df"))
 #show: codly.set_(number-enabled: false)
 
+#set page(
+  margin: 1.5cm,
+)
+
 #show raw: set text(font: "Maple Mono NF")
 
 #set page(paper: "a4")
 #set text(font: "Helsinki")
-#set text(size: 11pt)
+#set text(size: 9.5pt)
 
 #let example(code, output) = box(
   inset: 0pt,
@@ -46,10 +50,13 @@
 
 #set align(center)
 = 🐍 Getting Started with Python 🐍
+#v(-8pt)
 == RECAP
 
+#v(10pt)
+
 #set align(left)
-#columns(2, gutter: 8pt)[
+#columns(2, gutter: 12pt)[
 == Calculator 🧮
 
 Python can be used as a calculator.
@@ -101,7 +108,7 @@ London College of Communication was founded in 1984
 ```
 )
 
-When we create a new box, attach a label to it, and store some information inside, we call this *variable assignment*.
+When we create a new box, place a fresh label to it, and store some information inside, we call this *variable assignment*.
 
 == Strings 🧵
 
@@ -120,7 +127,13 @@ London College of Communication
 
 == Naming Variables 🏷️
 
-There are rules about how variables can be named:
+There are rules about how variables can be named in Python:
+
+Variable names can contain letters (a-z, A-Z), numbers (0-9), and underscores (\_). However, they cannot begin with a number.
+
+Variable names are *case-sensitive*, which means `name`, `Name`, and `NAME` are treated as three different variables.
+
+Some words have already *reserved* by Python for managing particular tasks, and therefore cannot be used as variable names. These include `for`, `import`, and `def`.
 
 == Reassignment ♻️
 
@@ -142,7 +155,7 @@ goodbye
 
 == Lists 🗃️
 
-If variables are labelled boxes, then lists are like warehouses. They let you store many boxes under one roof and refer to the entire collection using a single name.
+If variables are labelled boxes, then lists are like warehouses. They let you store many boxes under one roof and refer to the entire collection using a single name. If you've worked with p5.js, Unreal Engine, or Arduino before, you can think of a Python list as being similar to an array. Both are used to group multiple values into a single collection.
 
 #example(
 ```python
@@ -198,9 +211,9 @@ Ground Floor
 ```
 )
 
-== Indentation ➡️
+=== Indentation ➡️
 
-Python uses **indentation** to show which code is inside a loop and which code is outside it. This is equivalent to the curly braces (`{}`) used in p5.js and Arduino. 
+When writing a loop, we usually want a particular section of our code to be repeated while other parts only need to be executed once. We use *indentation* to let Python know which parts of our code belong to a loop and which do not. Indentation performs the same function as the curly braces (`{}`) used in p5.js and Arduino.
 
 #example(
 ```python
@@ -219,7 +232,7 @@ This is not in the loop.
 
 == Comprehensions and "Pythonic" Code 🪄
 
-Comprehensions allow us to create a list and place items in that list all in one go. Using them is seen as the more Pythonic way to code.
+Comprehensions allow us to create a list and place items in that list all in a single line of code. Using them is seen as a more Pythonic approach.
 
 With a comprehension:
 
@@ -249,16 +262,56 @@ print(my_list)
 ```
 )
 
+So what makes comprehensions helpful? If we go back to the warehouse metaphor, normally someone would have to build a warehouse before you can begin placing boxes inside it. Comprehensions are like a magic spell that does *both jobs at once* - creating a new warehouse and filling it with boxes in a single line of code.
+
 == Libraries 📚
+
+Libraries are collections of code written by other programmers that you can use in your own projects. Using libraries lets you solve problems in a shorter amount of time, because they save you from having to write everything from scratch.
+
+#example(
+```python
+import emoji
+emojified = emoji.emojize('Python is :thumbs_up:')
+print(emojified)
+```
+,
+```plain
+Python is 👍
+```
+)
 
 == Functions 👨‍🍳
 
-== Going Further 🌟
+Functions are like the programming equivalent of a recipe. They are useful when you have a particular set of commands that you know you will need more than once. Just as a recipe takes ingredients and turns them into a finished dish, a function can take input, perform a series of steps, and produce an output.
 
+#example(
+```python
+def make_curry(protein, servings):
+    print(servings, "serving(s) of", protein, "curry")
+
+make_curry("chicken", "two")
+make_curry("tofu", "four")
+```
+,
+```plain
+two serving(s) of chicken curry
+four serving(s) of tofu curry
+```
+)
+
+== Going Further 🌟
+#set align(center)
+=== How to Install Python
 #tiaoma.qrcode(
-  "https://dolicaakelloegwel.github.io/",
+  "https://dolicaakelloegwel.github.io/installing-python/index.html",
   fill: cmyk(0%, 0%, 0%, 100%),
-  width: 3cm,
+  width: 1.75cm,
+)
+=== Creative Python Resources
+#tiaoma.qrcode(
+  "https://dolicaakelloegwel.github.io/forks/index.html",
+  fill: cmyk(0%, 0%, 0%, 100%),
+  width: 1.75cm,
 )
 
 ]
