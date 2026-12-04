@@ -14,6 +14,31 @@
 // #set text(font: "Tahoma")
 #set text(size: 11pt)
 
+#let example(code, output) = box(
+  inset: 0pt,
+  stroke: 1pt + black,
+  radius: 5pt,
+  [
+    #pad(
+      left: 2pt,
+      right: 2pt,
+      top: 2pt,
+      bottom: -11pt)[
+        #code
+      ]
+    #line(length: 100%)
+    #pad(
+      left: 4pt,
+      right: 4pt,
+      top: -11pt,
+      bottom: 6pt)[
+      #h(1fr) #text(gray)[Output]
+      #v(-18pt)
+      #output
+    ]
+  ]
+)
+
 
 #set align(center)
 = 🐍 Getting Started with Python 🐍
@@ -43,15 +68,23 @@ Output:
 
 Our computer doesn't pay attention to the *comments* in our code. They are a useful way of adding reminders about what a bit of code is for -- this can be for another coder or for your future self.
 
+#example(
 ```python
-# This is a comment
-1 + 1 # This is also a comment
-# This is another comment
-```
+    # This is a comment
+    1 + 1 # This is also a comment
+    # This is another comment
+    ```
+,
+  [
+  ```plain
+  2
+  ```
+  ]
+)
+
+
 Output:
-```plain
-2
-```
+
 
 == Variables 📦
 
@@ -196,38 +229,9 @@ Output:
 
 == Libraries 📚
 
-#let example(code, output) = box(
-  inset: 0pt,
-  stroke: 1pt + black,
-  radius: 5pt,
-  [
-    #pad(  left: 2pt,
-  right: 2pt,
-  top: 2pt,
-  bottom: -11pt,)[
-      #code
-    ]
-    #line(length: 100%)
-    #pad(6pt)[
-      *Output*
 
-      #v(2pt)
 
-      #output
-    ]
-  ]
-)
 
-#example(
-```python
-my_list = []
-for i in range(5):
-    my_list.append(i)
-print(my_list)
-```
-,
-  [hello]
-)
 
 
 
