@@ -8,7 +8,7 @@
 #show: codly.set_(number-enabled: false)
 
 #set page(
-  margin: 1cm,
+  margin: 0.8cm,
 )
 
 #show raw: set text(font: "Maple Mono NF")
@@ -168,7 +168,7 @@ goodbye
 
 == Lists 🗃️
 
-If variables are labelled boxes, then lists are like warehouses. They let you store many boxes under one roof and refer to the entire collection using a single name. If you've worked with p5.js, Unreal Engine, or Arduino before, you can think of a Python list as being similar to an array. Both are used to group multiple values into a single collection.
+If variables are labelled boxes, then lists are like warehouses. They let you store many boxes under one roof and refer to the entire collection using a single name. Just as quotation marks tell Python where a string begins and ends, square brackets (`[]`) tell Python where a list begins and ends. If you've worked with p5.js, Unreal Engine, or Arduino before, you can think of a Python list as being similar to an array. Both are used to group multiple values into a single collection.
 
 #example(
 ```python
@@ -333,5 +333,5 @@ one serving(s) of tofu curry
   width: 1.25cm,
 ) \
 #set align(left)
-Thanks for taking part. If you have a moment, please let me know what you thought of the workshop. 🤙
+Thanks for taking part. If you have a moment, please let me know what you thought of the workshop. ✌️
 ]
