@@ -8,14 +8,15 @@
 #show: codly.set_(number-enabled: false)
 
 #set page(
-  margin: 1.5cm,
+  margin: 1cm,
 )
 
 #show raw: set text(font: "Maple Mono NF")
 
 #set page(paper: "a4")
-#set text(font: "Helsinki")
-#set text(size: 9.5pt)
+#set text(font: "Bahnschrift")
+// #set text(font: "Franklin Gothic")
+#set text(size: 10pt)
 
 #let example(code, output) = box(
   inset: 0pt,
@@ -26,7 +27,7 @@
       left: 2pt,
       right: 2pt,
       top: 2pt,
-      bottom: -11pt)[
+      bottom: -10pt)[
         #code
       ]
     #line(length: 100%)
@@ -47,10 +48,22 @@
   ]
 )
 
+#let qr-with-desc(title, url, desc) = [
+    #set align(center)
+    === #title
+        #tiaoma.qrcode(
+            url,
+            fill: cmyk(0%, 0%, 0%, 100%),
+            width: 1.25cm,
+        ) \
+    #set align(left)
+    #desc
+]
+
 
 #set align(center)
 = 🐍 Getting Started with Python 🐍
-#v(-8pt)
+#v(-6pt)
 == RECAP
 
 #v(10pt)
@@ -280,7 +293,7 @@ Python is 👍
 ```
 )
 
-== Functions 👨‍🍳
+== Functions 🍛
 
 Functions are like the programming equivalent of a recipe. They are useful when you have a particular set of commands that you know you will need more than once. Just as a recipe takes ingredients and turns them into a finished dish, a function can take input, perform a series of steps, and produce an output.
 
@@ -290,28 +303,35 @@ def make_curry(protein, servings):
     print(servings, "serving(s) of", protein, "curry")
 
 make_curry("chicken", "two")
-make_curry("tofu", "four")
+make_curry("tofu", "one")
 ```
 ,
 ```plain
 two serving(s) of chicken curry
-four serving(s) of tofu curry
+one serving(s) of tofu curry
 ```
 )
 
 == Going Further 🌟
-#set align(center)
-=== How to Install Python
-#tiaoma.qrcode(
-  "https://dolicaakelloegwel.github.io/installing-python/index.html",
-  fill: cmyk(0%, 0%, 0%, 100%),
-  width: 1.75cm,
+
+#qr-with-desc("Python Install Guide + Creative Python Resources", "https://dolicaakelloegwel.github.io",
+"Python installation guidance as well as examples of Python code/tools that might be used in creative projects."
 )
-=== Creative Python Resources
-#tiaoma.qrcode(
-  "https://dolicaakelloegwel.github.io/forks/index.html",
-  fill: cmyk(0%, 0%, 0%, 100%),
-  width: 1.75cm,
+#qr-with-desc("Workshop: Python For Local AI","https://moodle.arts.ac.uk/mod/facetoface/view.php?id=1304927",
+"A more advanced workshop covering the use of Python for image generation, text generation, speech processing, and computer vision. All tools explored are fully local and free-to-use."
+)
+#qr-with-desc("Workshop: Introduction to GitHub and Version Control","https://moodle.arts.ac.uk/mod/facetoface/view.php?id=1304928",
+"Discover how GitHub and version control can help you keep track of your projects. Learn how to save versions of your work, track changes over time, and experiment with confidence without losing a version that already works."
 )
 
+#set align(center)
+== Workshop Feedback Form
+
+#tiaoma.qrcode(
+  "https://moodle.arts.ac.uk/mod/feedback/view.php?id=1365721",
+  fill: cmyk(0%, 0%, 0%, 100%),
+  width: 1.25cm,
+) \
+#set align(left)
+Thanks for taking part. If you have a moment, please let me know what you thought of the workshop. 🤙
 ]
