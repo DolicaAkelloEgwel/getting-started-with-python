@@ -121,7 +121,7 @@ London College of Communication was founded in 1984
 ```
 )
 
-When we create a new box, place a fresh label to it, and store some information inside, we call this *variable assignment*.
+When we create a new box, place a fresh label on it, and store some information inside, we call this *variable assignment*.
 
 == Strings 🧵
 
@@ -142,11 +142,11 @@ London College of Communication
 
 There are rules about how variables can be named in Python:
 
-Variable names can contain letters (a-z, A-Z), numbers (0-9), and underscores (\_). However, they cannot begin with a number.
+Variable names can only contain letters (a-z, A-Z), numbers (0-9), and underscores (\_). However, they cannot begin with a number.
 
 Variable names are *case-sensitive*, which means `name`, `Name`, and `NAME` are treated as three different variables.
 
-Some words have already *reserved* by Python for managing particular tasks, and therefore cannot be used as variable names. These include `for`, `import`, and `def`.
+Some words have already been *reserved* by Python for managing particular tasks, and therefore cannot be used as variable names. These include `for`, `import`, and `def`.
 
 == Reassignment ♻️
 
@@ -245,7 +245,7 @@ This is not in the loop.
 
 == Comprehensions and "Pythonic" Code 🪄
 
-Comprehensions allow us to create a list and place items in that list all in a single line of code. Using them is seen as a more Pythonic approach.
+Comprehensions allow us to create a list and place items in that list in a single line of code. Many Python programmers consider them to be a more Pythonic approach because they take advantage of a Python feature that was designed specifically for this task.
 
 With a comprehension:
 
@@ -275,7 +275,7 @@ print(my_list)
 ```
 )
 
-So what makes comprehensions helpful? If we go back to the warehouse metaphor, normally someone would have to build a warehouse before you can begin placing boxes inside it. Comprehensions are like a magic spell that does *both jobs at once* - creating a new warehouse and filling it with boxes in a single line of code.
+So what makes comprehensions helpful? If we go back to the warehouse metaphor, normally a warehouse would need to have been built before you can begin filling it with boxes. Comprehensions are like a magic spell that transforms an empty plot of land into a fully stocked warehouse, all in a single line of code.
 
 == Libraries 📚
 
@@ -295,15 +295,15 @@ Python is 👍
 
 == Functions 🍛
 
-Functions are like the programming equivalent of a recipe. They are useful when you have a particular set of commands that you know you will need more than once. Just as a recipe takes ingredients and turns them into a finished dish, a function can take input, perform a series of steps, and produce an output.
+Functions are like the programming equivalent of a recipe. They are useful when you have a particular set of commands that you know you will use more than once. Just as a recipe takes ingredients and turns them into a finished dish, a function can take input, perform a series of steps, and produce an output.
 
 #example(
 ```python
-def make_curry(protein, servings):
+def make_curry(servings, protein):
     print(servings, "serving(s) of", protein, "curry")
 
-make_curry("chicken", "two")
-make_curry("tofu", "one")
+make_curry("two", "chicken")
+make_curry("one", "tofu")
 ```
 ,
 ```plain
