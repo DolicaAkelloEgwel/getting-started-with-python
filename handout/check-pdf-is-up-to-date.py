@@ -1,10 +1,12 @@
 import os
 import time
 
-typst_mod_time = os.path.getmtime("./handout/notes.typ")
-pdf_mod_time = os.path.getmtime("./handout/notes.pdf")
+path = os.path.dirname(os.path.abspath(__file__))
+
+typst_mod_time = os.path.getmtime(os.path.join(path, "notes.typ"))
+pdf_mod_time = os.path.getmtime(os.path.join(path, "notes.pdf"))
 
 if time.ctime(typst_mod_time) > time.ctime(pdf_mod_time):
-    sys.exit(1)
+    exit(1)
 
-sys.exit(0)
+exit(0)
