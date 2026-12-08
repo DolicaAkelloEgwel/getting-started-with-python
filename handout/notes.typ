@@ -97,7 +97,7 @@ Our computer doesn't pay attention to the *comments* in our code. They are a use
 #example(
 ```python
 # This is a comment
-1 + 1 # This is also a comment
+print(1 + 1) # This is also a comment
 # This is another comment
 ```
 ,
