@@ -19,6 +19,6 @@ repos:
       - id: check-pdf-is-up-to-date
         name: Check Typst Handout is Up To Date
         description: Checks that the handout pdf is not older than the typ file
-        entry: uv run ./handout/check-pdf-is-up-to-date.pdf
+        entry: uv run ./handout/check-pdf-is-up-to-date.py
         language: system
         files: \.typ$
