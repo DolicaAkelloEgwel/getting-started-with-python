@@ -11,12 +11,11 @@
   margin: 0.8cm,
 )
 
-#show raw: set text(font: "Maple Mono NF")
+#show raw: set text(font: "Maple Mono NF", size: 8.5pt)
 
 #set page(paper: "a4")
-#set text(font: "Bahnschrift")
-// #set text(font: "Franklin Gothic")
-#set text(size: 10pt)
+#set text(font: "Nunito")
+#set text(size: 9.5pt)
 
 #let example(code, output) = box(
   inset: 0pt,
