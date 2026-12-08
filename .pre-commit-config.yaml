@@ -14,3 +14,11 @@ repos:
     hooks:
       - id: black-jupyter
         language_version: python3.10
+-   repo: local
+    hooks:
+      - id: check-pdf-is-up-to-date
+        name: Check Typst Handout is Up To Date
+        description: Checks that the handout pdf is not older than the typ file
+        entry: uv run ./handout/check-pdf-is-up-to-date.pdf
+        language: system
+        files: \.typ$
