@@ -14,8 +14,10 @@
 #show raw: set text(font: "Maple Mono NF", size: 8.5pt)
 
 #set page(paper: "a4")
-#set text(font: "Nunito")
-#set text(size: 9.5pt)
+#set text(font: "Archivo")
+#set text(size: 10pt)
+
+#let qr-code-size = 1.5cm
 
 #let example(code, output) = box(
   inset: 0pt,
@@ -53,7 +55,7 @@
         #tiaoma.qrcode(
             url,
             fill: cmyk(0%, 0%, 0%, 100%),
-            width: 1.25cm,
+            width: qr-code-size,
         ) \
     #set align(left)
     #desc
@@ -323,14 +325,13 @@ one serving(s) of tofu curry
 "Discover how GitHub and version control can help you keep track of your projects. Learn how to save versions of your work, track changes over time, and experiment with confidence without losing a version that already works."
 )
 
+#set align(left)
+== Workshop Feedback Form 📝
+Thanks for taking part. If you have a moment, please let me know what you thought of the workshop. ✌️
 #set align(center)
-== Workshop Feedback Form
-
 #tiaoma.qrcode(
   "https://moodle.arts.ac.uk/mod/feedback/view.php?id=1365721",
   fill: cmyk(0%, 0%, 0%, 100%),
-  width: 1.25cm,
+  width: qr-code-size,
 ) \
-#set align(left)
-Thanks for taking part. If you have a moment, please let me know what you thought of the workshop. ✌️
 ]
